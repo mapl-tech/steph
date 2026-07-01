@@ -1,0 +1,30 @@
+# nailmestephiee
+
+> An intimate home nail studio run by a single artist, Stephie. Every
+> appointment is a relaxed one-hour sitting, booked online and confirmed
+> through Google Calendar. The studio focuses on healthy, long-lasting sets
+> rather than high-volume turnover.
+
+## About
+- Type: Home-based nail studio (by appointment only).
+- Artist: Stephie (one client at a time).
+- Booking: Choose a service, a date, and an open hour at /book. A Google
+  Calendar invite with the studio address is sent once confirmed.
+- Appointment length: 60 minutes for every service.
+- Hours: Tuesday–Saturday (closed Sunday and Monday). Friday runs later; Saturday is a half day.
+- Payment: Cash, card, or tap, paid in the studio on the day.
+- Address: Shared privately with each booking confirmation.
+
+## Services
+- Classic Gel ($45): Shape, cuticle care, and a single-colour gel finish.
+- Builder Gel / BIAB ($55): A strengthening overlay for natural nails.
+- Full Set ($65): Gel extensions built to a chosen length and shape.
+- Nail Art ($60): Freehand chrome, aura, micro-french, or hand-painted designs.
+- Soak-off & Refresh ($50): Gentle removal of an old set plus a new one.
+
+## Finishes offered
+Aura, chrome, glazed, micro-french, jelly, and cat-eye.
+
+## Links
+- Booking: /book
+- Instagram: https://www.instagram.com/nailmestephiee/

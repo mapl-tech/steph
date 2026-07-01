@@ -1,26 +1,337 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ *
+ *  Design tokens - "Glazed", a home nail atelier
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-cacao: #271a1e; /* deep espresso-aubergine - dark surfaces      */
+  --color-cacao-deep: #170d10; /* near-black for gradient depth           */
+  --color-milk: #f6efe9; /* warm porcelain - light surfaces               */
+  --color-milk-2: #efe3d9; /* second milk, for cards on milk              */
+  --color-blush: #e8b4ae; /* glazed dusty rose - warm accent             */
+  --color-blush-soft: #f4d6d1;
+  --color-plum: #7c2f49; /* berry - primary action                       */
+  --color-plum-deep: #5c2036;
+  --color-gold: #c4a06a; /* metallic hairline, used sparingly            */
+  --color-ink: #2a1a1e; /* text on milk                                  */
+  --color-mist: #6d545b; /* muted text on milk - AA (≥4.5:1)             */
+  --color-mist-dark: #c8b4ae; /* muted text on cacao                     */
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-instrument);
+
+  --ease-glaze: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-nail: 46% 46% 42% 42% / 58% 58% 42% 42%;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Base
+ * ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --iridescent: conic-gradient(
+    from 210deg,
+    #fbd7c4,
+    #f2c6ce,
+    #ddc4f0,
+    #c6e8dc,
+    #f6e2c9,
+    #fbd7c4
+  );
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-size: 100%; /* respect the user's default; 16px minimum baseline */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-milk);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16px floor */
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Skip link - first focusable stop for keyboard & screen-reader users */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--color-plum);
+  padding: 0.75rem 1.25rem;
+  color: var(--color-milk);
+  font-weight: 600;
+  transition: top 0.2s var(--ease-glaze);
+}
+.skip-link:focus {
+  top: 0;
+}
+
+::selection {
+  background: var(--color-blush);
+  color: var(--color-cacao);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Fluid display type - the editorial voice of the studio */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem; /* 16px floor */
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Signature 1 - The Aura (iridescent glow from the aura-nails trend)
+ * ------------------------------------------------------------------ */
+.aura {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--iridescent);
+  filter: blur(70px) saturate(1.25);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+  will-change: transform;
+  animation: aura-drift 22s var(--ease-glaze) infinite alternate;
+  pointer-events: none;
+}
+
+/* Keep the candlelit mood on small screens, where blobs fill the viewport. */
+@media (max-width: 640px) {
+  .aura {
+    opacity: 0.36;
+    filter: blur(55px) saturate(1.2);
+  }
+}
+
+@keyframes aura-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.12) rotate(120deg);
+  }
+  100% {
+    transform: translate3d(-3%, 4%, 0) scale(1.04) rotate(240deg);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Signature 2 - Glaze (a wet specular sheen that travels across type)
+ * ------------------------------------------------------------------ */
+.glaze {
+  position: relative;
+  background: linear-gradient(
+    92deg,
+    var(--color-milk) 0%,
+    #fff 18%,
+    var(--color-blush-soft) 40%,
+    var(--color-milk) 62%,
+    #fff 82%,
+    var(--color-milk) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glaze-travel 9s ease-in-out infinite;
+}
+
+@keyframes glaze-travel {
+  0%,
+  100% {
+    background-position: 130% 50%;
+  }
+  50% {
+    background-position: -30% 50%;
+  }
+}
+
+/* A glossy lacquer swatch - a single drop of polish */
+.swatch {
+  position: relative;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -4px 8px rgba(0, 0, 0, 0.28),
+    inset 0 3px 5px rgba(255, 255, 255, 0.5),
+    0 6px 16px rgba(39, 26, 30, 0.18);
+  overflow: hidden;
+}
+.swatch::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 20%;
+  width: 34%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0) 70%
+  );
+  filter: blur(1px);
+}
+.swatch--iridescent {
+  background: var(--iridescent);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Marquee - the studio's finish vocabulary, quietly in motion
+ * ------------------------------------------------------------------ */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Reveal - scroll-triggered entrance (progressive enhancement)
+ * ------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+}
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s var(--ease-glaze),
+    transform 0.9s var(--ease-glaze);
+}
+
+/* Step transition for the booking flow */
+.step-in {
+  animation: step-in 0.5s var(--ease-glaze) both;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A hairline gold rule that draws itself */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold),
+    transparent
+  );
+  opacity: 0.5;
+}
+
+/* Glossy pill button */
+.btn-glaze {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.4s var(--ease-glaze),
+    box-shadow 0.4s var(--ease-glaze);
+}
+.btn-glaze::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 48%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-glaze);
+  z-index: -1;
+}
+.btn-glaze:hover {
+  transform: translateY(-2px);
+}
+.btn-glaze:hover::before {
+  transform: translateX(120%);
+}
+
+/* Almond "nail" tile for the finish library */
+.nail-tile {
+  border-radius: var(--radius-nail);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.35),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.22);
+}
+.nail-tile::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 14%;
+  width: 40%;
+  height: 42%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 40% 35%,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0) 65%
+  );
+  filter: blur(2px);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Accessibility - respect reduced motion
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
